@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MySALN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f6fb;--sf:#fff;--sf2:#eef1f8;--tx:#16203a;--mu:#5b6685;--bd:#d9dfec;--ac:#2347b8;--ac2:#e6ecff;--dg:#c62828;--ok:#1b7f4b;--sh:0 1px 3px rgba(20,30,60,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0b;--sf:#161618;--sf2:#212124;--tx:#ececee;--mu:#9b9ba3;--bd:#303034;--ac:#3478f6;--ac2:#14233f;--dg:#ff6b6b;--ok:#5fd397;--sh:none;color-scheme:dark}}
@@ -68,6 +69,32 @@ label{position:relative}.span{grid-column:1/-1}
 .ic:hover::after,.ic:focus::after{content:attr(data-tip);position:absolute;left:0;top:100%;z-index:12;width:min(260px,90vw);padding:7px 10px;border-radius:8px;background:var(--tx);color:var(--bg);font:400 12px/1.4 system-ui,sans-serif;font-style:normal;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #tcard{position:fixed;z-index:61;width:min(340px,calc(100vw - 16px));background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.35)}#tspot{position:fixed;z-index:60;border-radius:12px;box-shadow:0 0 0 3px var(--ac),0 0 0 100vmax rgba(0,0,0,.5);pointer-events:none;transition:all .2s}#tDots{display:flex;gap:6px;margin:12px 0}#tDots i{width:8px;height:8px;border-radius:50%;background:var(--bd)}#tDots i.on{background:var(--ac);width:22px;border-radius:99px}
 button:disabled{opacity:.4;cursor:default}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{height:60px;padding:0 20px;gap:4px;flex-wrap:nowrap}header .logo{margin-right:auto}
+header button{border-color:transparent;background:transparent}header button:hover{background:var(--sf2)}
+button,.btn{min-height:38px;border-radius:10px;padding:0 14px;gap:8px;font-size:14px}
+button.sm,.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+main{max-width:1040px;padding:28px 20px 90px}h1{font-size:26px;letter-spacing:-.02em;font-weight:700}
+.card{padding:20px;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+input,select{min-height:40px;border-radius:10px}
+.bar{border-radius:16px;backdrop-filter:blur(10px)}
+.entry{grid-template-columns:104px 1fr auto;gap:20px;padding:18px 20px}
+.yr{display:flex;flex-direction:column;gap:2px;padding:12px 6px;font-size:12px;font-weight:500;color:var(--mu);border-radius:12px}.yr b{font-size:26px;font-weight:800;color:var(--ac);line-height:1.1}
+.nm1{font-weight:650;font-size:16px}
+.kv{display:flex;gap:28px;margin-top:10px;flex-wrap:wrap}.kv span{display:block;font-size:12px;color:var(--mu)}.kv b{font-size:15px;font-variant-numeric:tabular-nums}
+.stats div{padding:14px 16px;border-radius:14px}.stats b{font-size:20px;font-variant-numeric:tabular-nums}
+details.more{position:relative}details.more summary{list-style:none;cursor:pointer;min-width:34px;justify-content:center}details.more summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:15;min-width:210px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:6px;display:grid;gap:2px}
+.menu button{width:100%;border:0;background:none;justify-content:flex-start;min-height:36px;border-radius:8px}.menu button:hover{background:var(--sf2)}.menu .dng{color:var(--dg)}
+.empty{padding:48px 20px;border-style:dashed}.empty .ico{width:56px;height:56px;border-radius:16px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;margin:0 auto 12px}.empty .ico .i{width:26px;height:26px}.empty .r2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+dialog{border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}#imp,#exp{width:min(520px,94vw);max-width:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh h2{margin:0;font-size:18px}
+#drop{border:2px dashed var(--bd);border-radius:14px;padding:30px 16px;text-align:center;cursor:pointer;display:grid;gap:6px;justify-items:center;transition:.15s}#drop:hover,#drop.on{border-color:var(--ac);background:var(--ac2)}#drop .i{width:28px;height:28px;color:var(--ac)}
+.hints{margin:12px 0;padding-left:18px;color:var(--mu);font-size:13px}.hints li{margin-bottom:4px}
+.toast{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw}
+@media(max-width:600px){header .tx{display:none}header button{padding:0 10px}}
+@media(max-width:700px){.entry{grid-template-columns:1fr}.yr{flex-direction:row;justify-content:flex-start;gap:10px;align-items:baseline;padding:8px 12px}.acts{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="docstyle">
@@ -101,17 +128,22 @@ button:disabled{opacity:.4;cursor:default}
 <body>
 <header>
   <div class="logo"><svg viewBox="0 0 40 40" width="36" height="36" role="img" aria-label="MySALN logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b94ff"/><stop offset=".55" stop-color="#2a52d6"/><stop offset="1" stop-color="#0f2a85"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M0 11a11 11 0 0 1 11-11h18a11 11 0 0 1 11 11v3C28 20 12 12 0 18z" fill="#fff" opacity=".14"/><path d="M20 5.5l11.5 4v9.8c0 7.4-4.700 12.700-11.500 15.200C13.200 32 8.500 26.700 8.500 19.300V9.500z" fill="#fff"/><g stroke="#1f45c4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 14v13M16 27.500h8M13 16.500h14"/><path d="M13 16.500l-2.500 5.500h5zM27 16.500l-2.500 5.500h5z"/></g><circle cx="20" cy="13.200" r="2.400" fill="#f7b92b" stroke="#fff" stroke-width="1"/></svg> <span class="wm">My<b>SALN</b></span></div>
-  <button id="bTour" title="Step-by-step guide">Guide</button>
-  <button id="bImp" title="Import a SALN JSON file">Import</button>
-  <button id="bExp" title="Export all entries as JSON">Export</button>
-  <button id="bTheme" aria-label="Toggle light or dark theme" title="Toggle theme">◐ Theme</button>
-  <input type="file" id="file" accept=".json,application/json" hidden>
+  <button id="bTour" aria-label="Open the guide"></button>
+  <button id="bImp" aria-label="Import a SALN"></button>
+  <button id="bExp" aria-label="Export"></button>
+  <button id="bTheme" aria-label="Toggle light or dark theme" title="Toggle theme"></button>
+  <input type="file" id="file" accept=".json,.xlsx,.xls,.csv,.pdf,application/json,application/pdf" hidden>
 </header>
 <main id="app"></main>
-<footer class="foot"><span>MySALN · Created by <a href="https://princegideon15-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">GPDB</a></span><span aria-hidden="true">·</span><a href="https://github.com/princegideon15/my-saln.git" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+<footer class="foot"><span>MySALN · Created by <a href="https://vercel.com/gp-dev2/princegideon15-portfolio" target="_blank" rel="noopener noreferrer">GPDB</a></span><span aria-hidden="true">·</span><a href="https://github.com/princegideon15/my-saln.git" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 <div id="printArea"></div>
 <dialog id="dlg"><h2 id="dT"></h2><p id="dM" class="mu"></p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button id="dNo">Cancel</button><button id="dYes" class="pri">Confirm</button></div></dialog>
 <dialog id="prev" class="wide"><div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px"><button id="pPrint" class="pri">Print</button><button id="pDl">Download PDF</button><button id="pClose">Close</button></div><div id="pBody" style="overflow:auto"></div></dialog>
+<dialog id="imp" aria-labelledby="impT"><div class="dh"><h2 id="impT">Import a SALN</h2><button class="sm" data-close>Close</button></div>
+<div id="drop" tabindex="0" role="button" aria-label="Choose a file to import"><b>Drop a file here or click to browse</b><span class="mu">Excel (.xlsx, .xls, .csv), PDF, or a MySALN backup (.json)</span></div>
+<ul class="hints"><li>Excel: use the MySALN template, or any sheet with table headers such as “Description”, “Kind”, “Nature” and “Name of creditors”.</li><li>PDF: files downloaded from MySALN restore completely. Other PDFs need selectable text; scanned images can’t be read.</li><li>Imported data opens for review, and nothing is saved until you press Save.</li></ul>
+<button id="impTpl">Download Excel template</button></dialog>
+<dialog id="exp" aria-labelledby="expT"><div class="dh"><h2 id="expT">Export</h2><button class="sm" data-close>Close</button></div><label>Entry<select id="exSel"></select></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button data-ex="xlsx" class="pri">Excel (.xlsx)</button><button data-ex="pdf">PDF</button><button data-ex="json" title="All entries, restorable with Import">Backup all (JSON)</button></div></dialog>
 <div id="tspot" hidden></div><div id="tcard" role="dialog" aria-label="Guide" aria-live="polite" hidden><div class="mu" id="tN" style="font-size:12px"></div><h2 id="tT" style="margin:4px 0"></h2><p id="tM" style="margin:0"></p><div id="tDots"></div><div style="display:flex;justify-content:space-between;gap:8px"><button id="tSkip">Skip</button><span style="display:flex;gap:8px"><button id="tBack">Back</button><button id="tNext" class="pri">Next</button></span></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -130,6 +162,9 @@ const LISTS={pos:POS,ag:AG,
  pdesc:SP("Cash on hand|Cash in bank|Savings account|Time deposit|Motor vehicle (car)|Motorcycle|Truck or van|Jewelry|Appliances|Furniture and fixtures|Gadgets (mobile phone, laptop)|Stocks or shares|Mutual funds|UITF|Bonds|Pag-IBIG MP2 savings|Insurance (cash value)|Receivables|Investments|Livestock|Machinery|Equipment|Cryptocurrency|Paintings and artworks|Firearm|Cooperative share capital"),
  lnat:SP("Housing loan|Car loan|Salary loan|Personal loan|Credit card|GSIS loan|Pag-IBIG loan|Pag-IBIG multi-purpose loan|Bank loan|Business loan|Educational loan|Cooperative loan|Emergency loan|Calamity loan|Mortgage|Accounts payable|Notes payable|Salary deduction loan"),
  bnat:SP("Sole proprietorship|Partnership|Stockholder|Director or officer of a corporation|Cooperative member|Sari-sari store|Rental income|Franchise|Consultancy|Online business|Farming business|Professional practice|Retainer|Board membership|Investor|Financial connection – lender|Financial connection – guarantor|Foundation or association membership")};
+const IC={plus:"M12 5v14M5 12h14",upload:"M12 16V4M7 9l5-5 5 5M4 20h16",download:"M12 4v12M7 11l5 5 5-5M4 20h16",print:"M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",edit:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",trash:"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",copy:"M9 9h11v11H9zM5 15H4V4h11v1",help:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01",sun:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400",moon:"M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z",sheet:"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6",dots:"M5 12h.01M12 12h.01M19 12h.01",file:"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5"};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const fmtD=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"}):"—";
 const PH={},REGS=[];
 `Region I – Ilocos Region|Ilocos Norte:Laoag,Batac;Ilocos Sur:Vigan,Candon;La Union:San Fernando;Pangasinan:Dagupan,Alaminos,San Carlos,Urdaneta
 Region II – Cagayan Valley|Batanes;Cagayan:Tuguegarao;Isabela:Ilagan,Cauayan,Santiago;Nueva Vizcaya;Quirino
@@ -165,25 +200,26 @@ const blank=()=>{const y=new Date().getFullYear()-1;return{id:uid(),year:y,asof:
 const sum=(a,k)=>(a||[]).reduce((s,r)=>s+(+r[k]||0),0);
 const tot=e=>{const A=sum(e.real,"cost")+sum(e.personal,"cost"),L=sum(e.liab,"bal");return{A,L,N:A-L,R:sum(e.real,"cost"),P:sum(e.personal,"cost")}};
 const name=e=>[e.d.first,e.d.mi,e.d.fam].filter(Boolean).join(" ")||"Unnamed declarant";
-function toast(m,ms=2600){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),ms)}
+function toast(m,ms=2600){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),ms)}
 function ask(title,msg,yes="Confirm",danger){return new Promise(r=>{$("#dT").textContent=title;$("#dM").textContent=msg;const y=$("#dYes");y.textContent=yes;y.className=danger?"dng":"pri";const d=$("#dlg");const done=v=>{d.close();y.onclick=n.onclick=null;r(v)};y.onclick=()=>done(true);const n=$("#dNo");n.onclick=()=>done(false);d.oncancel=()=>r(false);d.showModal()})}
 /* ---------- list ---------- */
 let q="";
-function card(e){const t=tot(e);return`<div class="card entry" data-id="${e.id}"><div class="yr">${esc(e.year)}</div><div><b>${esc(name(e))}</b><span class="badge">as of ${esc(e.asof||e.year)}</span><div class="mu">${esc(e.d.pos||"—")} · ${esc(e.d.ag||"—")}</div><div class="mu">Total assets ${peso(t.A)} · Total liabilities ${peso(t.L)}</div></div><div class="acts"><button class="sm" data-a="edit">Edit</button><button class="sm" data-a="prev">Preview</button><button class="sm" data-a="print">Print</button><button class="sm" data-a="dl">Download</button><button class="sm" data-a="copy" title="Duplicate as next year’s draft">Copy to next year</button><button class="sm dng" data-a="del">Remove</button></div></div>`}
+function card(e){const t=tot(e);return`<article class="card entry" data-id="${e.id}"><div class="yr"><b>${esc(e.year)}</b><span>as of ${fmtD(e.asof)}</span></div><div><div class="nm1">${esc(name(e))}</div><div class="mu">${esc(e.d.pos||"No position")} · ${esc(e.d.ag||"No agency")}</div><div class="kv"><div><span>Total assets</span><b>${peso(t.A)}</b></div><div><span>Total liabilities</span><b>${peso(t.L)}</b></div></div></div><div class="acts"><button class="sm pri" data-a="edit">${ic("edit")}Edit</button><button class="sm" data-a="prev">${ic("eye")}Preview</button><button class="sm" data-a="print">${ic("print")}Print</button><details class="more"><summary class="btn sm" aria-label="More actions">${ic("dots")}</summary><div class="menu"><button data-a="dl">${ic("download")}Download PDF</button><button data-a="xl">${ic("sheet")}Export Excel</button><button data-a="copy">${ic("copy")}Copy to next year</button><button class="dng" data-a="del">${ic("trash")}Remove</button></div></details></div></article>`}
 function listHTML(){const k=q.toLowerCase(),l=[...entries].filter(e=>!k||(name(e)+" "+e.year+" "+(e.d.ag||"")+" "+(e.d.pos||"")).toLowerCase().includes(k)).sort((a,b)=>b.year-a.year||b.upd-a.upd);
- return l.length?l.map(card).join(""):entries.length?`<div class="card empty mu">No entries match “${esc(q)}”.</div>`:`<div class="card empty"><h2>No SALN entries yet</h2><p class="mu">Create your first statement, or import a file you exported earlier.</p><button class="pri" data-new>New SALN</button></div>`}
+ return l.length?l.map(card).join(""):entries.length?`<div class="card empty mu">No entries match “${esc(q)}”.</div>`:`<div class="card empty"><div class="ico">${ic("file")}</div><h2>No SALN entries yet</h2><p class="mu">Start a new statement, or import one from Excel, PDF or a MySALN backup.</p><div class="r2"><button class="pri" data-new>${ic("plus")}New SALN</button><button data-open-import>${ic("upload")}Import a file</button><button data-template>${ic("sheet")}Excel template</button></div></div>`}
 function render(){
  if(cur)return edit();
  const last=[...entries].sort((a,b)=>b.year-a.year)[0],lt=last?tot(last):null;
- $("#app").innerHTML=`<div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px"><div style="margin-right:auto"><h1>Statements of Assets, Liabilities and Net Worth</h1><div class="mu">Form AS-1 (Declarant) · one entry per filing year · stored in this browser only, so export regularly.</div></div><button class="pri" data-new>New SALN</button></div>`+
+ $("#app").innerHTML=`<div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px"><div style="margin-right:auto"><h1>Statements of Assets, Liabilities and Net Worth</h1><div class="mu">Form AS-1 (Declarant) · one entry per filing year · stored in this browser only, so export regularly.</div></div><button class="pri" data-new>${ic("plus")}New SALN</button></div>`+
  (entries.length?`<div class="stats"><div><b>${entries.length}</b><span>Entries</span></div><div><b>${last.year}</b><span>Latest filing year</span></div><div><b>${peso(lt.A)}</b><span>Latest total assets</span></div><div><b>${peso(lt.L)}</b><span>Latest total liabilities</span></div></div><input class="search" id="q" type="search" placeholder="Search by name, year, position or agency" value="${esc(q)}" aria-label="Search entries">`:"")+`<div id="lst">${listHTML()}</div>`;
 }
 $("#app").addEventListener("input",ev=>{if(ev.target.id==="q"){q=ev.target.value;$("#lst").innerHTML=listHTML()}});
 $("#app").addEventListener("click",async ev=>{
- if(cur)return;if(ev.target.closest("[data-new]")){cur=blank();dirty=false;return render()}
- const b=ev.target.closest("[data-a]");if(!b)return;const e=entries.find(x=>x.id===b.closest("[data-id]").dataset.id);
+ if(cur)return;if(ev.target.closest("[data-open-import]"))return openImport();if(ev.target.closest("[data-template]"))return xlsx(blank(),true);if(ev.target.closest("[data-new]")){cur=blank();dirty=false;return render()}
+ const b=ev.target.closest("[data-a]");if(!b)return;const dt=b.closest("details");if(dt)dt.removeAttribute("open");const e=entries.find(x=>x.id===b.closest("[data-id]").dataset.id);
  if(b.dataset.a==="edit"){cur=structuredClone(e);dirty=false;render()}
  if(b.dataset.a==="prev")showPrev(e);
+ if(b.dataset.a==="xl")xlsx(e);
  if(b.dataset.a==="print")doPrint(e);
  if(b.dataset.a==="dl")doDl(e);
  if(b.dataset.a==="copy"){const c=structuredClone(e);c.id=uid();c.year=+e.year+1;c.asof=c.year+"-12-31";c.upd=Date.now();entries.push(c);store.set(entries);render();toast("Draft for "+c.year+" created. Review and edit it.")}
@@ -264,6 +300,7 @@ async function mkPdf(e){
  const h=document.createElement("div");h.style.cssText="position:fixed;left:-9999px;top:0;width:720px;background:#fff";h.innerHTML="<style>"+$("#docstyle").textContent+".paper{padding:0;max-width:none}.paper .hdr{display:none}</style>"+docHTML(e);document.body.append(h);
  const cv=await html2canvas(h.querySelector(".paper"),{scale:2,backgroundColor:"#fff"});h.remove();
  const pdf=new window.jspdf.jsPDF({unit:"in",format:[8.5,13]}),per=Math.floor(cv.width*12.2/7.5);
+ pdf.setProperties({title:"SALN "+e.year,subject:"MySALN",keywords:"MYSALN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(e))))});
  for(let y=0,i=0;y<cv.height;y+=per,i++){const c=document.createElement("canvas");c.width=cv.width;c.height=Math.min(per,cv.height-y);c.getContext("2d").drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);if(i)pdf.addPage([8.5,13]);
   pdf.setFont("times","normal");pdf.setFontSize(7);["SALN Form AS-1 (Declarant)","Per CSC Resolution No. 2500632","Promulgated on 25 June 2025"].forEach((t,k)=>pdf.text(t,6.2,.3+k*.12));
   pdf.addImage(c.toDataURL("image/jpeg",.95),"JPEG",.5,.7,7.5,c.height*7.5/cv.width)}
@@ -289,19 +326,100 @@ addEventListener("scroll",e=>{if(e.target!==CB&&!CB.contains(e.target))cbHide()}
 /* ---------- theme, import, export ---------- */
 function theme(v){document.documentElement.dataset.theme=v;try{localStorage.setItem("saln.theme",v)}catch(e){}}
 try{const v=localStorage.getItem("saln.theme");if(v)document.documentElement.dataset.theme=v}catch(e){}
-$("#bTheme").onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;theme(dark?"light":"dark")};
-$("#bExp").onclick=()=>entries.length?save("saln-export.json",JSON.stringify({app:"saln",version:1,entries},null,2),"Exported "+entries.length+" entries."):toast("Nothing to export yet.");
-$("#bImp").onclick=()=>$("#file").click();
-$("#file").onchange=async ev=>{
- const f=ev.target.files[0];ev.target.value="";if(!f)return;
- try{const j=JSON.parse(await f.text());const inc=(j.app==="saln"?j.entries:null);if(!Array.isArray(inc))throw 0;
-  const clean=inc.filter(x=>x&&x.year&&x.d).map(x=>({...blank(),...x,id:x.id||uid()}));
-  if(!clean.length)throw 0;
-  if(!await ask("Import "+clean.length+" entries?","Entries with the same ID will be replaced; others will be added.","Import"))return;
-  clean.forEach(x=>{const i=entries.findIndex(y=>y.id===x.id);i<0?entries.push(x):entries[i]=x});
-  store.set(entries);cur=null;render();toast("Imported "+clean.length+" entries")
- }catch(x){toast("That file isn’t a valid SALN export.")}
-};
+$("#bTour").innerHTML=ic("help")+'<span class="tx">Guide</span>';$("#bImp").innerHTML=ic("upload")+'<span class="tx">Import</span>';$("#bExp").innerHTML=ic("download")+'<span class="tx">Export</span>';
+$("#drop").insertAdjacentHTML("afterbegin",ic("upload"));
+const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+const paintTheme=()=>{$("#bTheme").innerHTML=ic(isDark()?"sun":"moon")};
+$("#bTheme").onclick=()=>{theme(isDark()?"light":"dark");paintTheme()};paintTheme();
+document.addEventListener("click",ev=>{const c=ev.target.closest("[data-close]");if(c)c.closest("dialog").close();document.querySelectorAll("details.more[open]").forEach(d=>{if(!d.contains(ev.target))d.removeAttribute("open")})});
+/* export */
+$("#bExp").onclick=()=>{if(!entries.length)return toast("Nothing to export yet.");$("#exSel").innerHTML=[...entries].sort((a,b)=>b.year-a.year).map(e=>`<option value="${e.id}">${esc(e.year)} · ${esc(name(e))}</option>`).join("");$("#exp").showModal()};
+$("#exp").addEventListener("click",ev=>{const b=ev.target.closest("[data-ex]");if(!b)return;const e=entries.find(x=>x.id===$("#exSel").value);$("#exp").close();
+ if(b.dataset.ex==="json")save("saln-backup.json",JSON.stringify({app:"saln",version:1,entries},null,2),"Backup saved.");
+ if(b.dataset.ex==="xlsx")xlsx(e);if(b.dataset.ex==="pdf")doDl(e)});
+const NF=new Set(["av","fmv","cost","bal"]);
+async function xlsx(e,tpl){
+ try{if(!window.XLSX)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+  const d=e.d,wb=XLSX.utils.book_new();
+  const tb=(n,h,keys,rows,w)=>{const a=[h,...(rows||[]).map(r=>keys.map(k=>NF.has(k)&&r[k]!==""&&r[k]!=null&&!isNaN(r[k])?+r[k]:r[k]??""))],ws=XLSX.utils.aoa_to_sheet(a);ws["!cols"]=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,n)};
+  tb("Declarant",["Field","Value"],["f","v"],[["As of",e.asof||""],["Family name",d.fam||""],["First name",d.first||""],["M.I.",d.mi||""],["Position",d.pos||""],["Agency / office",d.ag||""]].map(([f,v])=>({f,v})),[20,52]);
+  tb("Real Properties",["Description","Kind","Region","Province","City / municipality","Barangay / street","Assessed value","Current fair market value","Acquisition year","Acquisition mode","Acquisition cost"],["desc","kind","reg","prov","city","brgy","av","fmv","ay","mode","cost"],e.real,[28,18,26,18,20,22,16,22,16,18,16]);
+  tb("Personal Properties",["Description","Acquisition year","Acquisition cost / amount"],["desc","ay","cost"],e.personal,[40,16,22]);
+  tb("Liabilities",["Nature","Name of creditors","Outstanding balance"],["nature","cred","bal"],e.liab,[28,36,20]);
+  tb("Business Interests",["Name of entity / business enterprise","Business address","Nature of business interest and/or financial connection","Date of acquisition of interest or connection"],["ent","addr","nat","date"],e.biz,[36,32,40,24]);
+  const out=XLSX.write(wb,{type:"array",bookType:"xlsx"});
+  save(tpl?"MySALN-template.xlsx":`SALN-${e.year}-${(d.fam||"declarant").replace(/[^\w-]+/g,"_")}.xlsx`,new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),tpl?"Template saved.":"Excel file saved.")
+ }catch(x){toast("Couldn’t create the Excel file. Check your connection and try again.",6000)}}
+/* import */
+function openImport(){$("#imp").showModal()}
+$("#bImp").onclick=openImport;
+const drop=$("#drop");drop.onclick=()=>$("#file").click();drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#file").click()}};
+["dragover","dragenter"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)importFile(f)});
+$("#file").onchange=ev=>{const f=ev.target.files[0];ev.target.value="";if(f)importFile(f)};
+$("#impTpl").onclick=()=>xlsx(blank(),true);
+async function importJson(txt){let j;try{j=JSON.parse(txt)}catch(x){throw new Error("That file isn’t valid JSON.")}
+ const inc=j.app==="saln"?j.entries:null;if(!Array.isArray(inc))throw new Error("That file isn’t a MySALN backup.");
+ const clean=inc.filter(x=>x&&x.year&&x.d).map(x=>({...blank(),...x,id:x.id||uid()}));if(!clean.length)throw new Error("The backup has no entries.");
+ $("#imp").close();if(!await ask("Import "+clean.length+" entries?","Entries with the same ID will be replaced; others will be added.","Import"))return;
+ clean.forEach(x=>{const i=entries.findIndex(y=>y.id===x.id);i<0?entries.push(x):entries[i]=x});store.set(entries);cur=null;render();toast("Imported "+clean.length+" entries")}
+async function importFile(f){const ext=(f.name.split(".").pop()||"").toLowerCase();
+ try{if(ext==="json")return await importJson(await f.text());
+  toast("Reading "+f.name+"…");let e;
+  if(["xlsx","xls","csv"].includes(ext))e=await fromSheet(f);else if(ext==="pdf")e=await fromPdf(f);
+  else throw new Error("Unsupported file type. Use Excel, PDF or a MySALN backup (.json).");
+  $("#imp").close();cur=e;dirty=true;render();scrollTo(0,0);toast("Imported. Review the details, then press Save.",5000)
+ }catch(x){toast(x&&x.message?x.message:"Couldn’t read that file.",6500)}}
+const norm=v=>String(v??"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+const nNum=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?"":String(n)};
+const nYear=v=>(String(v).match(/(19|20)\d{2}/)||[""])[0];
+function nDate(v){v=String(v).trim();if(!v)return"";const m=v.match(/^\d{4}-\d{2}-\d{2}/);if(m)return m[0];const t=Date.parse(v);if(isNaN(t))return"";const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const PAT={real:[["desc",/description/],["kind",/kind/],["reg",/region/],["prov",/province/],["city",/city|municipality/],["brgy",/barangay|street/],["loc",/location/],["av",/assessed/],["fmv",/fair market|market value/],["ay",/year/],["mode",/mode/],["cost",/cost/]],personal:[["desc",/description/],["ay",/year/],["cost",/cost|amount/]],liab:[["nature",/nature/],["cred",/creditor/],["bal",/balance|amount/]],biz:[["ent",/entity|enterprise/],["addr",/address/],["nat",/nature/],["date",/date/]]};
+function kindOf(r){const t=r.map(c=>norm(c.s)).filter(Boolean);if(t.length<2)return;const h=re=>t.some(x=>re.test(x));
+ if(h(/creditor/))return"liab";if(h(/entity|enterprise/)&&h(/nature/))return"biz";if(h(/kind/)&&h(/description/))return"real";if(h(/description/)&&h(/year/)&&h(/cost|amount/)&&!h(/kind/))return"personal"}
+function parseRows(rows,fname,pdf){
+ const e=blank();let n=0,asof="";
+ const L=[["fam",/^(family name|last name|surname)\b/],["first",/^(first name|given name)\b/],["mi",/^(m i|mi|middle initial)$/],["pos",/^position\b/],["ag",/^(agency|office)\b/]];
+ rows.forEach(r=>r.forEach((c,i)=>{const t=norm(c.s);if(!t)return;
+  if(/^as of\b/.test(t)&&!asof){const v=c.s.replace(/^\s*as of\s*:?\s*/i,"").trim()||((r[i+1]||{}).s||"");asof=nDate(v)||(nYear(v)?nYear(v)+"-12-31":"");return}
+  for(const[k,re]of L)if(re.test(t)&&!e.d[k]){let v=c.s.includes(":")?c.s.split(":").slice(1).join(":").trim():"";if(!v){const nx=(r[i+1]||{}).s||"";if(!/:\s*$/.test(nx))v=nx.trim()}if(v){e.d[k]=v;n++}}}));
+ for(let i=0;i<rows.length;i++){const k=kindOf(rows[i]);if(!k)continue;
+  let hdr=rows[i].slice(),j=i+1;const nx=rows[j]||[];
+  if(k==="real"&&nx.some(c=>/^year$/.test(norm(c.s)))&&nx.some(c=>/^mode$/.test(norm(c.s)))){hdr=hdr.concat(nx);j++}
+  const cols=[];hdr.forEach(c=>{const f=PAT[k].find(([,re])=>re.test(norm(c.s)));if(f)cols.push({f:f[0],x:c.x})});
+  for(;j<rows.length;j++){const r=rows[j];
+   if(!r.length){if(pdf)continue;break}
+   const t=norm(r[0].s);
+   if(/^(sub ?total|total)/.test(t))continue;
+   if(kindOf(r)||/^(a |b |1 |2 )?(real properties|personal properties|liabilities|assets|business interests|ASSETS)/.test(t)||/signature|^page\b/.test(t))break;
+   const o={};r.forEach(c=>{let b=cols[0],bd=1e9;cols.forEach(cl=>{const d=Math.abs(cl.x-c.x);if(d<bd){bd=d;b=cl}});if(b)o[b.f]=((o[b.f]?o[b.f]+" ":"")+c.s).trim()});
+   Object.keys(o).forEach(f=>{o[f]=NF.has(f)?nNum(o[f]):f==="ay"?nYear(o[f]):f==="date"?nDate(o[f]):o[f]});
+   if(Object.values(o).some(v=>v!=="")){if(!o.reg&&o.loc){}e[k].push(o);n++}}
+  i=j-1}
+ if(!n)throw new Error("Couldn’t find SALN data in that file. Use the MySALN Excel template (Import, then Download Excel template) or a PDF downloaded from MySALN.");
+ if(!asof&&nYear(fname))asof=nYear(fname)+"-12-31";
+ if(asof){e.asof=asof;e.year=+asof.slice(0,4)}
+ return e}
+async function fromSheet(f){
+ if(!window.XLSX)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+ const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true}),rows=[];
+ wb.SheetNames.forEach(n=>{XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:"yyyy-mm-dd",defval:""}).forEach(r=>rows.push(r.map((v,i)=>({s:String(v).trim(),x:i})).filter(c=>c.s)));rows.push([])});
+ return parseRows(rows,f.name,false)}
+async function fromPdf(f){
+ if(!window.pdfjsLib)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ const doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+ try{const m=await doc.getMetadata(),kw=m.info&&m.info.Keywords;if(kw&&kw.startsWith("MYSALN1:")){const o=JSON.parse(decodeURIComponent(escape(atob(kw.slice(8)))));return{...blank(),...o,id:uid(),upd:Date.now()}}}catch(x){}
+ const rows=[];
+ for(let p=1;p<=doc.numPages;p++){const tc=await(await doc.getPage(p)).getTextContent();
+  const its=tc.items.filter(i=>i.str.trim()).sort((a,b)=>b.transform[5]-a.transform[5]||a.transform[4]-b.transform[4]);
+  let line=[],ly=null;const flush=()=>{if(!line.length)return;line.sort((a,b)=>a.transform[4]-b.transform[4]);const cells=[];
+   line.forEach(it=>{const x=it.transform[4],w=it.width||0,l=cells[cells.length-1];if(l&&x-l.e<7){l.s+=(x-l.e>1.5?" ":"")+it.str;l.e=x+w}else cells.push({s:it.str,x:x,e:x+w})});
+   rows.push(cells.map(c=>({s:c.s.trim(),x:(c.x+c.e)/2})))};
+  its.forEach(i=>{const y=i.transform[5];if(ly===null||Math.abs(y-ly)>3){flush();line=[];ly=y}line.push(i)});flush();rows.push([])}
+ if(!rows.some(r=>r.length))throw new Error("No readable text in that PDF. It may be a scan. Import an Excel file or a MySALN backup instead, or enter the details by hand.");
+ return parseRows(rows,f.name,true)}
 const TOUR=[
  ["Welcome","This guide points to each section in turn. Use Next, or press Esc to leave at any time.","header .logo","l"],
  ["Start a new SALN","Press New SALN to create the statement for a filing year.","[data-new]","l"],
@@ -311,8 +429,8 @@ const TOUR=[
  ["Liabilities","List loans and debts with the creditor and the outstanding balance.","#s-liab","e"],
  ["Business interests","Declare any business, shares or financial connections. Leave it empty if you have none.","#s-biz","e"],
  ["Totals, preview and save","Totals update as you type. Press Preview to check the official layout, then Save.",".bar","e"],
- ["Your entries","Each year has its own entry. Preview, Print, Download PDF, Copy to next year, Edit and Remove are on each card.",".entry .acts|#lst","l"],
- ["Backups","Export saves all entries to a file and Import restores them. Do this regularly, since data stays in this browser.","#bExp","l"]];
+ ["Your entries","Each year has its own entry. Edit, Preview and Print are on each card. Open the ⋯ menu for Download PDF, Export Excel, Copy to next year and Remove.",".entry .acts|#lst","l"],
+ ["Backups","Export saves a backup, Excel or PDF copy. Import reads MySALN backups, Excel and PDF files. Back up regularly, since data stays in this browser.","#bExp","l"]];
 let ti=-1;
 const tEl=()=>TOUR[ti][2].split("|").map(x=>document.querySelector(x)).find(Boolean);
 function tour(i){
