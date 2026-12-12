@@ -132,7 +132,7 @@ dialog{border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}#im
   <button id="bImp" aria-label="Import a SALN"></button>
   <button id="bExp" aria-label="Export"></button>
   <button id="bTheme" aria-label="Toggle light or dark theme" title="Toggle theme"></button>
-  <input type="file" id="file" accept=".json,.xlsx,.xls,.csv,.pdf,application/json,application/pdf" hidden>
+  <input type="file" id="file" accept=".json,.xlsx,.xls,.csv,.pdf,.docx,.doc,application/json,application/pdf" hidden>
 </header>
 <main id="app"></main>
 <footer class="foot"><span>MySALN · Created by <a href="https://vercel.com/gp-dev2/princegideon15-portfolio" target="_blank" rel="noopener noreferrer">GPDB</a></span><span aria-hidden="true">·</span><a href="https://github.com/princegideon15/my-saln.git" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
@@ -140,8 +140,8 @@ dialog{border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}#im
 <dialog id="dlg"><h2 id="dT"></h2><p id="dM" class="mu"></p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button id="dNo">Cancel</button><button id="dYes" class="pri">Confirm</button></div></dialog>
 <dialog id="prev" class="wide"><div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px"><button id="pPrint" class="pri">Print</button><button id="pDl">Download PDF</button><button id="pClose">Close</button></div><div id="pBody" style="overflow:auto"></div></dialog>
 <dialog id="imp" aria-labelledby="impT"><div class="dh"><h2 id="impT">Import a SALN</h2><button class="sm" data-close>Close</button></div>
-<div id="drop" tabindex="0" role="button" aria-label="Choose a file to import"><b>Drop a file here or click to browse</b><span class="mu">Excel (.xlsx, .xls, .csv), PDF, or a MySALN backup (.json)</span></div>
-<ul class="hints"><li>Excel: use the MySALN template, or any sheet with table headers such as “Description”, “Kind”, “Nature” and “Name of creditors”.</li><li>PDF: files downloaded from MySALN restore completely. Other PDFs need selectable text; scanned images can’t be read.</li><li>Imported data opens for review, and nothing is saved until you press Save.</li></ul>
+<div id="drop" tabindex="0" role="button" aria-label="Choose a file to import"><b>Drop a file here or click to browse</b><span class="mu">Excel, Word (.docx), PDF, or a MySALN backup (.json)</span></div>
+<ul class="hints"><li>Excel: use the MySALN template, or any sheet with table headers such as “Description”, “Kind”, “Nature” and “Name of creditors”.</li><li>PDF: files downloaded from MySALN restore completely. Other PDFs need selectable text; scanned images can’t be read.</li><li>Word: tables in a .docx file are read the same way as Excel. Older .doc files must be saved as .docx in Word first.</li><li>Imported data opens for review, and nothing is saved until you press Save.</li></ul>
 <button id="impTpl">Download Excel template</button></dialog>
 <dialog id="exp" aria-labelledby="expT"><div class="dh"><h2 id="expT">Export</h2><button class="sm" data-close>Close</button></div><label>Entry<select id="exSel"></select></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button data-ex="xlsx" class="pri">Excel (.xlsx)</button><button data-ex="pdf">PDF</button><button data-ex="json" title="All entries, restorable with Import">Backup all (JSON)</button></div></dialog>
 <div id="tspot" hidden></div><div id="tcard" role="dialog" aria-label="Guide" aria-live="polite" hidden><div class="mu" id="tN" style="font-size:12px"></div><h2 id="tT" style="margin:4px 0"></h2><p id="tM" style="margin:0"></p><div id="tDots"></div><div style="display:flex;justify-content:space-between;gap:8px"><button id="tSkip">Skip</button><span style="display:flex;gap:8px"><button id="tBack">Back</button><button id="tNext" class="pri">Next</button></span></div></div>
@@ -367,8 +367,8 @@ async function importJson(txt){let j;try{j=JSON.parse(txt)}catch(x){throw new Er
 async function importFile(f){const ext=(f.name.split(".").pop()||"").toLowerCase();
  try{if(ext==="json")return await importJson(await f.text());
   toast("Reading "+f.name+"…");let e;
-  if(["xlsx","xls","csv"].includes(ext))e=await fromSheet(f);else if(ext==="pdf")e=await fromPdf(f);
-  else throw new Error("Unsupported file type. Use Excel, PDF or a MySALN backup (.json).");
+  if(["xlsx","xls","csv"].includes(ext))e=await fromSheet(f);else if(ext==="pdf")e=await fromPdf(f);else if(ext==="docx"||ext==="doc")e=await fromDoc(f);
+  else throw new Error("Unsupported file type. Use Excel, Word (.docx), PDF or a MySALN backup (.json).");
   $("#imp").close();cur=e;dirty=true;render();scrollTo(0,0);toast("Imported. Review the details, then press Save.",5000)
  }catch(x){toast(x&&x.message?x.message:"Couldn’t read that file.",6500)}}
 const norm=v=>String(v??"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
@@ -383,6 +383,9 @@ function parseRows(rows,fname,pdf){
  const L=[["fam",/^(family name|last name|surname)\b/],["first",/^(first name|given name)\b/],["mi",/^(m i|mi|middle initial)$/],["pos",/^position\b/],["ag",/^(agency|office)\b/]];
  rows.forEach(r=>r.forEach((c,i)=>{const t=norm(c.s);if(!t)return;
   if(/^as of\b/.test(t)&&!asof){const v=c.s.replace(/^\s*as of\s*:?\s*/i,"").trim()||((r[i+1]||{}).s||"");asof=nDate(v)||(nYear(v)?nYear(v)+"-12-31":"");return}
+  if(/^name( of declarant)?$/.test(norm(c.s.split(":")[0]))&&!e.d.fam){let v=c.s.includes(":")?c.s.split(":").slice(1).join(":").trim():"";if(!v){const nx=(r[i+1]||{}).s||"";if(!/:\s*$/.test(nx))v=nx.trim()}
+   if(v){let fam,rest;if(v.includes(",")){fam=v.split(",")[0].trim();rest=v.split(",").slice(1).join(" ").trim()}else{const w0=v.split(/\s+/);fam=w0.pop();rest=w0.join(" ")}
+    const w=rest.split(/\s+/).filter(Boolean);let mi="";if(w.length>1&&/^[A-Za-z]\.?$/.test(w[w.length-1]))mi=w.pop().replace(".","");e.d.fam=fam;e.d.first=w.join(" ");if(mi)e.d.mi=mi;n++}return}
   for(const[k,re]of L)if(re.test(t)&&!e.d[k]){let v=c.s.includes(":")?c.s.split(":").slice(1).join(":").trim():"";if(!v){const nx=(r[i+1]||{}).s||"";if(!/:\s*$/.test(nx))v=nx.trim()}if(v){e.d[k]=v;n++}}}));
  for(let i=0;i<rows.length;i++){const k=kindOf(rows[i]);if(!k)continue;
   let hdr=rows[i].slice(),j=i+1;const nx=rows[j]||[];
@@ -395,7 +398,7 @@ function parseRows(rows,fname,pdf){
    if(kindOf(r)||/^(a |b |1 |2 )?(real properties|personal properties|liabilities|assets|business interests|ASSETS)/.test(t)||/signature|^page\b/.test(t))break;
    const o={};r.forEach(c=>{let b=cols[0],bd=1e9;cols.forEach(cl=>{const d=Math.abs(cl.x-c.x);if(d<bd){bd=d;b=cl}});if(b)o[b.f]=((o[b.f]?o[b.f]+" ":"")+c.s).trim()});
    Object.keys(o).forEach(f=>{o[f]=NF.has(f)?nNum(o[f]):f==="ay"?nYear(o[f]):f==="date"?nDate(o[f]):o[f]});
-   if(Object.values(o).some(v=>v!=="")){if(!o.reg&&o.loc){}e[k].push(o);n++}}
+   if(Object.values(o).some(v=>v!=="")){if(o.loc&&!o.reg&&!o.prov&&!o.city){o.brgy=o.loc;delete o.loc}e[k].push(o);n++}}
   i=j-1}
  if(!n)throw new Error("Couldn’t find SALN data in that file. Use the MySALN Excel template (Import, then Download Excel template) or a PDF downloaded from MySALN.");
  if(!asof&&nYear(fname))asof=nYear(fname)+"-12-31";
@@ -405,6 +408,16 @@ async function fromSheet(f){
  if(!window.XLSX)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
  const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true}),rows=[];
  wb.SheetNames.forEach(n=>{XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:"yyyy-mm-dd",defval:""}).forEach(r=>rows.push(r.map((v,i)=>({s:String(v).trim(),x:i})).filter(c=>c.s)));rows.push([])});
+ return parseRows(rows,f.name,false)}
+function tableRows(t){const out=[],occ=[];[...t.rows].forEach((tr,ri)=>{occ[ri]=occ[ri]||[];let col=0;const cells=[];
+ [...tr.cells].forEach(td=>{while(occ[ri][col])col++;const cs=+td.colSpan||1,rs=+td.rowSpan||1;for(let a=0;a<rs;a++){occ[ri+a]=occ[ri+a]||[];for(let b=0;b<cs;b++)occ[ri+a][col+b]=1}
+  const s=td.textContent.replace(/\s+/g," ").trim();if(s)cells.push({s,x:col+(cs-1)/2});col+=cs});if(cells.length)out.push(cells)});return out}
+async function fromDoc(f){
+ const buf=await f.arrayBuffer(),b=new Uint8Array(buf);
+ if(!(b[0]===0x50&&b[1]===0x4B))throw new Error("Older .doc files can’t be read in the browser. Open it in Word, choose Save As, Word Document (.docx), then import that file.");
+ if(!window.mammoth)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js");
+ const html=(await mammoth.convertToHtml({arrayBuffer:buf})).value,dom=new DOMParser().parseFromString(html,"text/html"),rows=[];
+ [...dom.body.children].forEach(el=>{if(el.tagName==="TABLE"){tableRows(el).forEach(r=>rows.push(r));rows.push([])}else{const t=el.textContent.replace(/\s+/g," ").trim();if(t)rows.push([{s:t,x:0}])}});
  return parseRows(rows,f.name,false)}
 async function fromPdf(f){
  if(!window.pdfjsLib)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
